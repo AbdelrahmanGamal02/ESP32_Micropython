@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>ESP32 LED Control</title>
+  <style>
+    body { font-family: Arial; text-align: center; background: #f0f0f0; margin-top: 50px; }
+    h1 { color: #333; }
+    button { font-size: 20px; padding: 15px 40px; margin: 20px; border: none; border-radius: 10px; cursor: pointer; color: white; }
+    .on-btn { background-color: green; }
+    .off-btn { background-color: red; }
+  </style>
+</head>
+<body>
+  <h1>ESP32 LED Control</h1>
+  <button class="on-btn" onclick="sendCmd('on')">ON</button>
+  <button class="off-btn" onclick="sendCmd('off')">OFF</button>
+  <p>LED State: <span id="state">{{state}}</span></p>
+
+  <script>
+    function sendCmd(state) {
+      fetch('/set_led?state=' + state)
+        .then(r => r.json())
+        .then(data => document.getElementById("state").innerText = data.state);
+    }
+  </script>
+</body>
+</html>
